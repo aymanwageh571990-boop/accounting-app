@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المحاسبة المتوسطة — شرح واختبار لكل موضوع</title>
+<style>
+:root{--navy:#0b1f3a;--navy2:#12305a;--gold:#c9a227;--gold2:#e9c96e;--ink:#1c1b19;--mut:#8b8a82;--line:#e6e3da;--bg:#f4efec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.brand{display:flex;align-items:center;gap:14px;background:var(--navy);border-radius:20px;padding:16px 18px;color:#f5f4f0;margin-bottom:18px}
+.brand img{width:74px;height:74px;border-radius:50%;border:3px solid var(--gold);object-fit:cover}
+.brand b{display:block;font-size:19px}
+.brand span{color:var(--gold2);font-size:14px}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--mut);font-size:15px;margin:0 0 18px}
+.topics{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+.topic{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;border:1px solid var(--line);background:#fbfaf7;text-decoration:none;color:inherit}
+.topic.ready{background:var(--navy);border-color:var(--navy);color:#f5f4f0}
+.num{flex:0 0 52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;background:var(--gold);color:var(--navy)}
+.topic:not(.ready) .num{background:#eceae3;color:#6b6a63}
+.tbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.tbody strong{font-size:18px;line-height:1.45}
+.tbody small{font-size:13px;color:var(--mut)}
+.topic.ready .tbody small{color:#c3cddc}
+.go{font-size:16px;font-weight:700;color:var(--gold)}
+.topic:not(.ready) .go{color:#a9a79e;font-weight:500}
+.note{background:#fbfaf7;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;color:#4a4943}
+video{width:100%;max-height:74vh;border-radius:16px;background:var(--navy);display:block;margin:8px 0 12px}
+audio{width:100%;margin:8px 0 12px}
+.pdfbtn{display:block;text-align:center;background:#f3c249;color:#12233f;font-weight:900;text-decoration:none;border-radius:14px;padding:16px;margin:4px 0 14px;font-size:1.05em;box-shadow:0 2px 0 #c99f2c}
+h2{font-size:21px;margin:0 0 10px}
+.lbl{color:var(--gold);font-size:14px;font-weight:700;margin:22px 0 6px}
+.segs{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.seg{display:flex;gap:10px;align-items:center;font-size:15px;color:#3c3b36;background:#fbfaf7;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.seg i{flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-size:13px;font-style:normal;font-weight:700}
+.prog{height:8px;border-radius:99px;background:#eceae3;overflow:hidden;margin:6px 0 18px}
+.prog i{display:block;height:100%;background:var(--gold);width:0;transition:width .25s}
+.q{font-size:20px;font-weight:600;margin:0 0 16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:start;width:100%;min-height:58px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:17px;cursor:pointer}
+.opt b{flex:0 0 36px;height:36px;border-radius:50%;background:#f1efe8;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:16px}
+.opt.right{border-color:#1f7a4d;background:#eef8f1}
+.opt.right b{background:#1f7a4d;color:#fff}
+.opt.wrong{border-color:#b23b3b;background:#fdf0f0}
+.opt.wrong b{background:#b23b3b;color:#fff}
+.exp{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:16px}
+.exp.ok{background:#eef8f1;border:1px solid #bfe3cd}
+.exp.no{background:#fdf0f0;border:1px solid #f0c9c9}
+.btn{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:16px;background:var(--gold);color:var(--navy);font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.cnt{text-align:center;color:var(--mut);font-size:14px;margin-top:12px}
+.score{background:var(--navy);color:#f5f4f0;border-radius:20px;padding:26px 18px;text-align:center;margin-bottom:16px}
+.score .s1{font-size:32px;font-weight:700}
+.score .s2{font-size:50px;font-weight:800;color:var(--gold2)}
+.score p{color:#c3cddc;margin:8px 0 0;font-size:16px}
+.brk{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+.brk div{display:flex;justify-content:space-between;gap:14px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.ok2{color:#1f7a4d;font-weight:700}.mid{color:#a5761b;font-weight:700}.bad{color:#b23b3b;font-weight:700}
+.back{display:inline-block;margin:4px 0 14px;color:var(--navy);text-decoration:none;font-size:15px;border-bottom:1px solid var(--gold)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:22px 0}
+@media(min-width:768px){h1{font-size:30px}.q{font-size:22px}.opt{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var DATA=[],CH=null;
+function el(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild}
+function render(){
+  var app=document.getElementById('app');
+  if(location.hash.indexOf('#ch')===0){
+    var n=parseInt(location.hash.slice(3),10);
+    var c=DATA.filter(function(x){return x.n===n})[0];
+    if(c){chapter(c);return}
+  }
+  topics();
+}
+function topics(){
+  var app=document.getElementById('app');
+  var ready={};DATA.forEach(function(c){ready[c.n]=c});
+  var list=[];
+  var titles={10:'اقتناء الأصول الثابتة والتخلص منها',11:'الإهلاك والاضمحلال والنفاد',12:'الأصول غير الملموسة',13:'الالتزامات المتداولة والمخصصات والالتزامات المحتملة',14:'الالتزامات غير المتداولة',15:'حقوق الملكية',16:'الأوراق المالية المخفضة لربحية السهم وربحية السهم',17:'الاستثمارات'};
+  for(var i=10;i<=17;i++){
+    var r=ready[i];
+    list.push(r?
+      '<a class="topic ready" href="#ch'+i+'"><span class="num">'+i+'</span><span class="tbody"><strong>'+titles[i]+'</strong><small>فيديو + فويس + اختبار '+r.quiz.length+' سؤال</small></span><span class="go">ابدأ</span></a>':
+      '<div class="topic"><span class="num">'+i+'</span><span class="tbody"><strong>'+titles[i]+'</strong><small>قريباً</small></span><span class="go">قريباً</span></div>');
+  }
+  app.innerHTML='<div class="card"><div class="brand"><img src="ayman.png" alt="أيمن ندا"><div><b>المحاسبة من الآخر</b><span>مع أيمن ندا</span></div></div>'+
+   '<h1>المحاسبة المتوسطة</h1><p class="sub">شرح واختبار لكل موضوع. كل موضوع فيه فيديو، ونفس الشرح فويس، واختبار بتصحيح فوري.</p>'+
+   '<div class="topics">'+list.join('')+'</div>'+
+   '<div class="note">اسمع الفيديو مرة، وبعدها اسمع الفويس في المواصلات، وبعدها حل الاختبار. لو غلطت، الشرح بيظهرلك على طول.</div></div>'+
+   '<footer>المحاسبة المتوسطة</footer>';
+}
+function chapter(c){
+  var app=document.getElementById('app');
+  var segs=c.segments.map(function(t,i){return '<div class="seg"><i>'+(i+1)+'</i><span>'+t+'</span></div>'}).join('');
+  app.innerHTML='<div class="card"><a class="back" href="#">→ كل المواضيع</a>'+
+   '<div class="brand"><img src="ayman.png" alt="أيمن ندا"><div><b>المحاسبة من الآخر</b><span>مع أيمن ندا</span></div></div>'+
+   '<div class="lbl">الفصل '+c.n+'</div><h1>'+c.title+'</h1>'+
+   '<div class="lbl">١. شرح فيديو</div><h2>اتفرج على الشرح</h2>'+
+   '<video id="v" controls playsinline preload="none" poster="'+c.poster+'"><source src="'+c.video+'" type="video/mp4"></video>'+
+   '<div class="lbl">٢. الشرح فويس</div><h2>اسمع من غير ما تتفرج</h2>'+
+   '<audio id="a" controls preload="none"><source src="'+c.audio+'" type="audio/mpeg"></audio>'+
+   '<a class="pdfbtn" href="sum'+c.n+'.pdf" target="_blank" rel="noopener">ملخص الفصل PDF — اطبع أو ذاكر</a>'+
+   '<div class="segs">'+segs+'</div>'+
+   '<div class="lbl">٣. اختبار إلكتروني</div><div id="quiz"></div></div>'+
+   '<footer>المحاسبة المتوسطة</footer>';
+  quiz(c.quiz,c.n);
+  window.scrollTo(0,0);
+}
+function quiz(qs,num){
+  var box=document.getElementById('quiz');var ans=[],cur=0,pick=null,fin=false;
+  function draw(){
+    if(fin){result();return}
+    var q=qs[cur];var score=ans.reduce(function(a,v,i){return a+(v===qs[i].answer?1:0)},0);
+    var pct=Math.round(((cur+(pick!==null?1:0))/qs.length)*100);
+    var html='<div class="prog"><i style="width:'+pct+'%"></i></div><div class="q">'+q.q+'</div><div class="opts">';
+    var L=['أ','ب','ج','د'];
+    q.options.forEach(function(o,i){
+      var cls='opt';
+      if(pick!==null){ if(i===q.answer)cls+=' right'; else if(i===pick)cls+=' wrong'; }
+      html+='<button class="'+cls+'" data-i="'+i+'"'+(pick!==null?' disabled':'')+'><b>'+L[i]+'</b><span>'+o+'</span></button>';
+    });
+    html+='</div>';
+    if(pick!==null){html+='<div class="exp '+(pick===q.answer?'ok':'no')+'"><b>'+(pick===q.answer?'صح':'غلط')+'</b><p>'+q.explain+'</p></div>';
+      html+='<button class="btn" id="next">'+(cur+1>=qs.length?'شوف النتيجة':'السؤال التالي')+'</button>';}
+    html+='<div class="cnt">الدرجة الحالية: '+score+' من '+ans.length+' سؤال محلول</div>';
+    box.innerHTML=html;
+    Array.prototype.forEach.call(box.querySelectorAll('.opt'),function(b){
+      b.onclick=function(){if(pick!==null)return;pick=parseInt(b.getAttribute('data-i'),10);ans[cur]=pick;draw()};
+    });
+    var nx=document.getElementById('next');
+    if(nx)nx.onclick=function(){if(cur+1>=qs.length){fin=true;draw()}else{cur++;pick=null;draw()}};
+  }
+  function result(){
+    var score=ans.reduce(function(a,v,i){return a+(v===qs[i].answer?1:0)},0);
+    var pct=Math.round(score/qs.length*100);
+    var verdict=pct>=85?'ممتاز، الفصل معاك':pct>=70?'كويس، راجع النقط اللي غلطت فيها':pct>=50?'محتاج مراجعة تانية للفصل':'اسمع الفيديو تاني قبل الاختبار';
+    var map={},order=[];
+    qs.forEach(function(q,i){if(!map[q.topic]){map[q.topic]={r:0,a:0};order.push(q.topic)}map[q.topic].a++;if(ans[i]===q.answer)map[q.topic].r++});
+    var brk=order.map(function(t){var m=map[t];var cls=m.r===m.a?'ok2':(m.r===0?'bad':'mid');return '<div><span>'+t+'</span><span class="'+cls+'">'+m.r+' من '+m.a+'</span></div>'}).join('');
+    box.innerHTML='<div class="score"><div class="s1">'+score+' من '+qs.length+'</div><div class="s2">'+pct+'%</div><p>'+verdict+'</p></div><div class="brk">'+brk+'</div><button class="btn" id="again">أعد الاختبار</button>';
+    document.getElementById('again').onclick=function(){ans=[];cur=0;pick=null;fin=false;draw()};
+  }
+  draw();
+}
+fetch('data.json').then(function(r){return r.json()}).then(function(d){DATA=d;render()});
+window.addEventListener('hashchange',render);
+</script>
+</body>
+</html>
